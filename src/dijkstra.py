@@ -1,7 +1,5 @@
 # dijkstra.py: finds the shortest or fastest route and rebuilds the path (R5, R6)
-
-# dijkstra.py
-# Shortest and fastest path algorithm (R5)
+# Marco
 
 from min_heap import MinHeap
 
