@@ -1,1 +1,83 @@
 # dijkstra.py: finds the shortest or fastest route and rebuilds the path (R5, R6)
+
+# dijkstra.py
+# Shortest and fastest path algorithm (R5)
+
+from min_heap import MinHeap
+
+
+def dijkstra(adj, start, mode="shortest"):
+
+    n = len(adj)
+
+    distances = [float("inf")] * n
+    previous = [None] * n
+
+    distances[start] = 0
+
+    queue = MinHeap()
+    queue.insert(0, start)
+
+    while not queue.is_empty():
+
+        current_distance, u = queue.extract_min()
+
+        # Skip outdated entries
+        if current_distance > distances[u]:
+            continue
+
+        # Explore adjacent vertices
+        for v, heading, distance, speed in adj[u]:
+
+            # Select the edge weight
+            if mode == "fastest":
+                weight = distance / speed
+            else:
+                weight = distance
+
+            new_distance = distances[u] + weight
+
+            # Relaxation
+            if new_distance < distances[v]:
+
+                distances[v] = new_distance
+
+                previous[v] = (u, heading, distance, speed)
+
+                queue.insert(new_distance, v)
+
+    return distances, previous
+
+
+# Path reconstruction (R6)
+
+def reconstruct_path(previous, start, end):
+
+    path = []
+    current = end
+
+    while current != start:
+
+        # Check if the destination is reachable
+        if previous[current] is None:
+            return None
+
+        u, heading, distance, speed = previous[current]
+
+        path.append((u, current, heading, distance, speed))
+
+        current = u
+
+    # Reverse the path manually
+    left = 0
+    right = len(path) - 1
+
+    while left < right:
+
+        path[left], path[right] = path[right], path[left]
+
+        left += 1
+        right -= 1
+
+    return path
+
