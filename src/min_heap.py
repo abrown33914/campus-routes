@@ -1,7 +1,5 @@
 # min_heap.py: our own min-priority queue that Dijkstra uses (R8)
-
-# min_heap.py
-# Custom min-priority queue
+# Marco
 
 class MinHeap:
 
