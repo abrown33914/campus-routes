@@ -2,8 +2,12 @@
 
 Finds routes and tours on the FGCU campus map.
 
-Run it:
+Run it (from any folder; Python 3):
     python src/main.py
+
+Menu: 1 = route (shortest, fastest, or both), 2 = tour (start + 1 to 7 stops),
+3 = list building names, 4 = exit. Names are case-sensitive; type `list` at any
+building prompt to see them.
 
 ## Files
 - `src/main.py`: runs the program, asks questions, prints answers (R5, R6, R7)
