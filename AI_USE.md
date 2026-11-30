@@ -1,13 +1,12 @@
 # AI Use
 
-## Tools we used
-- 
+**Tools:** Claude
 
-## What the AI wrote or helped with
-- 
+**What it helped with:** suggesting the file structure, drafting code
 
-## What we checked or changed
-- 
+**What we checked/changed:**
+- Tested Holmes Hall → Library and the sample tour, and our answers matched the directions
+- Switched the heap from insert-again to DECREASE-KEY to match what we learned in class
 
-## One thing the AI got wrong
--
+**Something it got wrong:**
+- `graph.py` imported `lookup`, but our loader calls it `binary_search`, so it would have crashed. Allison fixed the import.
