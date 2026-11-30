@@ -6,6 +6,12 @@
 from loader import load_edges, build_vertex_list, binary_search
 from graph import build_adjacency_list
 from dijkstra import dijkstra, reconstruct_path
+from tour import (
+    build_stop_table,
+    brute_force_tour,
+    nearest_neighbor_tour,
+    order_to_names,
+)
 
 
 # Validate building name
@@ -90,6 +96,80 @@ def print_route(vertices, path, start, end, mode):
     )
 
 
+# Tour query (R7)
+def tour_query(vertices, adj):
+
+    start = get_building(vertices, "Start: ")
+
+    # Number of stops must be an integer from 1 to 7
+    while True:
+
+        text = input("Number of stops (1-7): ").strip()
+
+        if text.isdigit() and 1 <= int(text) <= 7:
+            k = int(text)
+            break
+
+        print("Please enter a whole number from 1 to 7.")
+
+    # points[0] is the start, points[1..k] are the stops
+    points = [start]
+
+    for i in range(1, k + 1):
+
+        while True:
+
+            stop = get_building(vertices, f"Stop {i}: ")
+
+            # Reject the start or a repeated stop
+            repeated = False
+            for p in points:
+                if p == stop:
+                    repeated = True
+
+            if not repeated:
+                break
+
+            print("That building is already in the tour. Please try again.")
+
+        points.append(stop)
+
+    D = build_stop_table(adj, points)
+
+    best_order, best_total, count = brute_force_tour(D)
+    nn_order, nn_total = nearest_neighbor_tour(D)
+
+    if nn_order is None or best_total == float("inf"):
+        print("No tour found.")
+        return
+
+    print_tour(vertices, points, best_order, best_total, count,
+               nn_order, nn_total)
+
+
+# Tour output (R7)
+def print_tour(vertices, points, best_order, best_total, count,
+               nn_order, nn_total):
+
+    stop_names = []
+    for i in range(1, len(points)):
+        stop_names.append(vertices[points[i]])
+
+    print(f"\nTour from {vertices[points[0]]}: {', '.join(stop_names)}")
+
+    best_names = order_to_names(vertices, points, best_order)
+    print(f"Optimal: {', '.join(best_names)}")
+    print(f"  total {best_total:.2f} m (brute force: {count} orders)")
+
+    nn_names = order_to_names(vertices, points, nn_order)
+    print(f"Nearest neighbor: {', '.join(nn_names)}")
+    print(f"  total {nn_total:.2f} m")
+
+    # Ratio of nearest neighbor to optimal (always >= 1)
+    if best_total > 0:
+        print(f"Ratio: {nn_total / best_total:.3f}")
+
+
 # Main program
 def main():
 
@@ -101,14 +181,18 @@ def main():
 
         print("\n--- FGCU Campus Routes ---")
         print("1. Route query")
-        print("2. Exit")
+        print("3. Tour query")
+        print("4. Exit")
 
         choice = input("Select an option: ").strip()
 
         if choice == "1":
             route_query(vertices, adj)
 
-        elif choice == "2":
+        elif choice == "3":
+            tour_query(vertices, adj)
+
+        elif choice == "4":
             print("Goodbye!")
             break
 
