@@ -109,11 +109,18 @@ def print_route(vertices, path, start, end, mode):
         f"{vertices[start]} to {vertices[end]}:"
     )
 
-    # Width of the longest "from" name so the legs line up in columns
+    # Column widths (longest "from" name, longest distance) so the legs line up
+    # the same way as the sample run in the assignment
     width = 0
+    dist_width = 0
+    head_width = 0
     for u, v, heading, distance, speed in path:
         if len(vertices[u]) > width:
             width = len(vertices[u])
+        if len(f"{distance:.2f}") > dist_width:
+            dist_width = len(f"{distance:.2f}")
+        if len(heading) > head_width:
+            head_width = len(heading)
 
     total_distance = 0
     total_time = 0
@@ -121,8 +128,8 @@ def print_route(vertices, path, start, end, mode):
     for u, v, heading, distance, speed in path:
 
         print(
-            f"  {vertices[u]:<{width}} {heading:<2} "
-            f"{distance:7.2f} m -> {vertices[v]}"
+            f"  {vertices[u]:<{width}}  {heading:<{head_width}}  "
+            f"{distance:>{dist_width}.2f} m  -> {vertices[v]}"
         )
 
         total_distance += distance
