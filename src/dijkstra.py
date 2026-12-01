@@ -1,5 +1,10 @@
+# HEAD
 # dijkstra.py: finds the shortest or fastest route and rebuilds the path (R5, R6)
 # Marco
+
+# dijkstra.py
+# Shortest and fastest path algorithm (R5)
+# 2c46b6b (Improve Dijkstra with decrease-key priority updates)
 
 from min_heap import MinHeap
 
@@ -13,16 +18,12 @@ def dijkstra(adj, start, mode="shortest"):
 
     distances[start] = 0
 
-    queue = MinHeap()
+    queue = MinHeap(n)
     queue.insert(0, start)
 
     while not queue.is_empty():
 
         current_distance, u = queue.extract_min()
-
-        # Skip outdated entries
-        if current_distance > distances[u]:
-            continue
 
         # Explore adjacent vertices
         for v, heading, distance, speed in adj[u]:
@@ -42,7 +43,14 @@ def dijkstra(adj, start, mode="shortest"):
 
                 previous[v] = (u, heading, distance, speed)
 
-                queue.insert(new_distance, v)
+                # Insert or update the priority queue
+                if queue.contains(v):
+
+                    queue.decrease_key(v, new_distance)
+
+                else:
+
+                    queue.insert(new_distance, v)
 
     return distances, previous
 
@@ -78,4 +86,3 @@ def reconstruct_path(previous, start, end):
         right -= 1
 
     return path
-
