@@ -1,7 +1,7 @@
 
 # min_heap.py
-# Min Heap implementation for Dijkstra's algorithm
-#2c46b6b (Improve Dijkstra with decrease-key priority updates)
+#Min Heap implementation for Dijkstra's algorithm
+#Marco
 
 class MinHeap:
 
