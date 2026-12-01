@@ -46,7 +46,7 @@ def route_query(vertices, adj):
         else:
             print("Invalid option. Please try again.")
 
-    distances, previous = dijkstra(adj, start, mode)
+    distances, previous = dijkstra(adj, start, mode, trace=True)
 
     path = reconstruct_path(previous, start, end)
 

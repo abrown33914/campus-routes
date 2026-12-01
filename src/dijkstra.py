@@ -1,12 +1,12 @@
-# HEAD
-# dijkstra.py: finds the shortest or fastest route and rebuilds the path (R5, R6)
-# Marco
 
+# dijkstra.py
+# Shortest and fastest path algorithm (R5)
+# Marco
 
 from min_heap import MinHeap
 
 
-def dijkstra(adj, start, mode="shortest"):
+def dijkstra(adj, start, mode="shortest", trace=False):
 
     n = len(adj)
 
@@ -18,9 +18,20 @@ def dijkstra(adj, start, mode="shortest"):
     queue = MinHeap(n)
     queue.insert(0, start)
 
+    step = 0
+
     while not queue.is_empty():
 
         current_distance, u = queue.extract_min()
+
+        step += 1
+
+        # Display the first three EXTRACT-MIN steps
+        if trace and step <= 3:
+
+            print(f"\nStep {step}: EXTRACT-MIN")
+            print(f"Vertex: {u}")
+            print(f"Cost: {current_distance:.2f}")
 
         # Explore adjacent vertices
         for v, heading, distance, speed in adj[u]:
@@ -45,9 +56,21 @@ def dijkstra(adj, start, mode="shortest"):
 
                     queue.decrease_key(v, new_distance)
 
+                    if trace and step <= 3:
+                        print(
+                            f"DECREASE-KEY: Vertex {v}, "
+                            f"New cost: {new_distance:.2f}"
+                        )
+
                 else:
 
                     queue.insert(new_distance, v)
+
+                    if trace and step <= 3:
+                        print(
+                            f"INSERT: Vertex {v}, "
+                            f"Cost: {new_distance:.2f}"
+                        )
 
     return distances, previous
 
