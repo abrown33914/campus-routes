@@ -91,7 +91,7 @@ def route_query(vertices, adj):
     for mode in modes:
 
         distances, previous = dijkstra(adj, start, mode)
-
+        
         path = reconstruct_path(previous, start, end)
 
         print_route(vertices, path, start, end, mode)
